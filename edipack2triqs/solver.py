@@ -715,6 +715,7 @@ class EDIpackSolver:
         if self.comm.Get_rank() == 0:
             with chdircontext(self.wdname):
                 np.savetxt("sectors.restart", sectors, fmt="%i")
+        self.comm.barrier()
 
     def solve(self,
               beta: float = 1000,
